@@ -1,231 +1,267 @@
 # 🌾 Krishi Rates – Live Market Rates for Farmers
 
-> Empowering Farmers with Real-Time Market Intelligence 🚜📈
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)
+![Agriculture](https://img.shields.io/badge/Domain-Smart_Agriculture-green)
 
-## 📖 Overview
+**Empowering Farmers with Real-Time Market Intelligence**
 
-**Krishi Rates** is a smart agriculture platform designed to provide farmers with **real-time mandi (market) prices**, helping them make informed selling decisions and maximize profits.
+Krishi Rates is a smart agriculture platform designed to help farmers make informed selling decisions by providing agricultural market price information, mandi comparisons, and price trend analysis.
 
-The platform fetches live agricultural commodity prices from government and trusted market data sources, allowing farmers to compare rates across different mandis, analyze historical trends, and identify the best market opportunities.
+The platform aims to simplify access to market intelligence by bringing crop prices, market insights, and location-based recommendations together in one farmer-friendly interface.
 
----
+## 📌 Key Features
 
-## 🚀 Key Features
-
-### 📊 Live Market Rates
-
-* Real-time crop price updates from trusted data sources
-* Commodity-wise and mandi-wise price tracking
-* Quick search and filtering options
-
-### 📈 Historical Trend Analysis
-
-* Interactive charts and visualizations
-* Daily, weekly, and monthly price trends
-* Data-driven insights for better decision making
-
-### 🔍 Market Comparison
-
-* Compare crop prices across multiple mandis
-* Identify the most profitable market locations
-* Support for region-wise analysis
-
-### 📍 Location-Based Suggestions
-
-* GPS-enabled mandi recommendations
-* Nearby market discovery
-* Distance and price-based sorting
-
-### 🔔 Smart Price Alerts
-
-* Custom crop price threshold alerts
-* Email, SMS, and push notifications
-* Real-time monitoring of market fluctuations
-
-### 🌐 Farmer-Friendly Interface
-
-* Simple and intuitive UI
-* Mobile responsive design
-* Easy navigation for rural users
-
----
+- **Live Market Rates:** Access agricultural commodity prices from configured market data sources.
+- **Commodity Search & Filtering:** Find relevant crops and compare available market prices.
+- **Historical Trend Analysis:** Visualize price movements across available time periods.
+- **Mandi Comparison:** Compare crop prices across different markets to identify potential selling opportunities.
+- **Location-Based Recommendations:** Discover nearby mandis using supported location services.
+- **Smart Price Alerts:** Configure price thresholds and receive notifications when supported integrations are enabled.
+- **Interactive Dashboard:** View market information and agricultural price trends in an accessible interface.
+- **Responsive UI:** Designed to support convenient access across desktop and mobile devices.
 
 ## 🏗️ System Architecture
 
 ```text
-Farmer/User
-     │
-     ▼
-Frontend (React + TypeScript + Tailwind CSS)
-     │
-     ▼
+Farmer / User
+      |
+      v
+Frontend Application
+React + TypeScript + Tailwind CSS
+      |
+      v
+Backend Services
 Supabase Edge Functions
-     │
-     ├── AGMARKNET API
-     ├── eNAM API
-     └── Other Agricultural Data Sources
-     │
-     ▼
-Supabase PostgreSQL Database
-     │
-     ▼
-Analytics & Forecasting Module
+      |
+      +----------------------+
+      |                      |
+      v                      v
+Market Data APIs       Authentication
+AGMARKNET / eNAM       Supabase Auth
+      |                      |
+      +-----------+----------+
+                  |
+                  v
+          Supabase PostgreSQL
+                  |
+                  v
+       Market Data & Analytics
+                  |
+                  v
+      Dashboard / Price Insights
 ```
 
----
+*Architecture overview: actual API integrations, authentication services, and data flows depend on the implemented project configuration.*
 
 ## 🛠️ Tech Stack
 
 ### Frontend
+- [React.js](https://react.dev/) — Component-based user interface
+- [TypeScript](https://www.typescriptlang.org/) — Type-safe application development
+- [Tailwind CSS](https://tailwindcss.com/) — Responsive UI styling
+- [Recharts](https://recharts.org/) / [Chart.js](https://www.chartjs.org/) — Interactive charts, depending on the library used
 
-* ⚛️ React.js
-* 📘 TypeScript
-* 🎨 Tailwind CSS
-* 📊 Chart.js / Recharts
+### Backend & Database
+- [Supabase](https://supabase.com/) — Backend platform and managed services
+- [Supabase Edge Functions](https://supabase.com/docs/guides/functions) — Server-side functions, if configured
+- [PostgreSQL](https://www.postgresql.org/) — Relational database
+- [Supabase Auth](https://supabase.com/docs/guides/auth) — Authentication, if implemented
 
-### Backend
+### APIs & Integrations
+- [AGMARKNET](https://agmarknet.gov.in/) — Agricultural market information
+- [eNAM](https://www.enam.gov.in/) — National Agriculture Market
+- [OpenStreetMap](https://www.openstreetmap.org/) — Mapping and geographic data options
+- [Twilio](https://www.twilio.com/) — Messaging integration, if configured
 
-* 🚀 Supabase
-* ⚡ Supabase Edge Functions
-* 🔐 JWT Authentication
-
-### Database
-
-* 🗄️ PostgreSQL (Supabase)
-
-### APIs & Services
-
-* 🌾 AGMARKNET API
-* 🏛️ Government Open Data APIs
-* 📩 Twilio Notifications
-* 📍 Google Maps / OpenStreetMap
-
-### Tools
-
-* 🐙 Git & GitHub
-* 📮 Postman
-* 💻 VS Code
-* ☁️ Vercel / Netlify
-
----
+### Development Tools
+- [Git](https://git-scm.com/) & [GitHub](https://github.com/) — Version control
+- [Postman](https://www.postman.com/) — API testing
+- [Visual Studio Code](https://code.visualstudio.com/) — Development environment
+- [Vercel](https://vercel.com/) / [Netlify](https://www.netlify.com/) — Deployment options
 
 ## 📂 Core Modules
 
-### 1️⃣ User Authentication
+### 1. Market Rates Dashboard
+- Display available agricultural commodity prices.
+- Search and filter crops and market locations.
+- Present relevant market information in a structured interface.
 
-* Secure registration and login
-* JWT-based authentication
-* Role-based access control
+### 2. Market Comparison
+- Compare available prices across multiple mandis.
+- Identify markets offering comparatively higher prices.
+- Support market selection using available location and pricing data.
 
-### 2️⃣ Live Market Rate Fetching
+### 3. Price Trend Analysis
+- Visualize historical market prices.
+- Analyze price movements over available periods.
+- Present trends using interactive charts.
 
-* Real-time mandi price retrieval
-* Auto-refresh updates
-* Crop and location filters
+### 4. Location-Based Market Discovery
+- Identify nearby markets using supported geolocation services.
+- Explore mandi locations on a map.
+- Support distance-based market comparison where location data is available.
 
-### 3️⃣ Price Alert System
-
-* Threshold-based notifications
-* SMS, Email, and Push Alerts
-* Personalized monitoring
-
-### 4️⃣ Dashboard & Analytics
-
-* Interactive charts
-* Historical data visualization
-* Export reports in CSV/PDF
-
-### 5️⃣ Location-Based Market Suggestions
-
-* Nearby mandi recommendations
-* Market comparison based on distance and rates
-
----
+### 5. Price Alerts
+- Configure target price thresholds.
+- Monitor price updates through the configured data source.
+- Support notification delivery when the relevant services are implemented.
 
 ## 📸 Project Screenshots
 
+Screenshots help demonstrate the actual user interface and project functionality.
+
 ### Dashboard
 
-<img width="100%" alt="Dashboard Screenshot" src="screenshots/dashboard.png">
+![Krishi Rates Dashboard](screenshots/dashboard.png)
 
 ### Market Rates
 
-<img width="100%" alt="Market Rates Screenshot" src="screenshots/market-rates.png">
+![Krishi Rates Market Rates](screenshots/market-rates.png)
 
 ### Price Trends
 
-<img width="100%" alt="Price Trends Screenshot" src="screenshots/trends.png">
+![Krishi Rates Price Trends](screenshots/trends.png)
 
-> 📌 Add your actual screenshots inside the `screenshots/` folder.
+> Add the corresponding screenshots to the `screenshots/` directory. Make sure the filenames and paths match your repository.
 
----
+## 🎯 Problem Statement
 
-## 🎯 Problem Solved
+Farmers may face challenges when accessing reliable and timely agricultural market information.
 
-Farmers often face:
+- Limited visibility into prices across different mandis.
+- Difficulty comparing selling opportunities across markets.
+- Dependence on intermediaries for market information.
+- Limited access to historical price trends and digital market tools.
 
-❌ Lack of real-time market information
-❌ Dependence on middlemen
-❌ Delayed pricing updates
-❌ Limited access to digital agricultural services
+### Our Approach
 
-### Our Solution
+Krishi Rates aims to address these challenges by bringing market information and analytical tools into one platform.
 
-✅ Real-time mandi rates
-✅ Transparent market information
-✅ Better selling decisions
-✅ Improved farmer profitability
+- Provide accessible agricultural price information.
+- Simplify comparisons between available markets.
+- Visualize historical price trends.
+- Help farmers evaluate potential selling opportunities.
 
----
+*Actual benefits depend on data accuracy, market coverage, and the availability of current information.*
 
-## 📈 Performance Highlights
+## 📊 Data & Performance
 
-| Metric                | Result           |
-| --------------------- | ---------------- |
-| Data Accuracy         | 97.5%            |
-| Average Response Time | 1.8 Seconds      |
-| Live Data Refresh     | Every 10 Seconds |
-| Platform Availability | High Reliability |
+The platform is designed to support:
 
----
+- Commodity-wise and mandi-wise price discovery.
+- Historical market data visualization.
+- Efficient filtering and comparison of available prices.
+- Integration with external agricultural data sources.
+
+Performance metrics such as data accuracy, response time, and refresh frequency should be documented after measuring the deployed application under defined test conditions.
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) — LTS version recommended
+- npm — included with Node.js
+- [Git](https://git-scm.com/)
+- A Supabase project, if required by the application
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone <your-github-repository-url>
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd <your-project-directory>
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Configure environment variables**
+
+Create a `.env` file using the variable names expected by your application.
+
+For example, a Vite-based application using Supabase may require:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_publishable_key
+```
+
+Use the exact variable names required by your source code. Never commit private API keys, database passwords, or service-role keys to GitHub.
+
+**5. Start the development server**
+
+```bash
+npm run dev
+```
+
+Open the local URL printed in your terminal to access the application.
+
+*Note: These commands assume the project uses npm and a Vite-compatible React setup. Check `package.json` for the actual scripts and dependencies.*
+
+## 🔐 Security & Data Reliability
+
+- Keep private credentials in environment variables or secure deployment settings.
+- Validate and handle errors returned by external market data sources.
+- Display the source and date of market prices where available.
+- Distinguish the latest available market data from genuinely real-time updates.
+- Apply appropriate authentication and database access policies when user accounts or private data are involved.
 
 ## 🔮 Future Enhancements
 
-* 🤖 AI-Based Price Prediction
-* 🌦️ Weather Forecast Integration
-* 🗣️ Voice Assistant Support
-* 📱 Android & iOS Mobile Apps
-* 🌍 Multilingual Support (Marathi, Hindi, English)
-* 📦 Transport Cost Estimation
-* 💳 Digital Payment Integration
+- AI-based agricultural price forecasting.
+- Weather forecast integration.
+- Marathi, Hindi, and English language support.
+- Voice-based assistance for farmers.
+- Android and iOS applications.
+- Transport cost estimation for market selection.
+- Additional notification channels for price alerts.
+- Expanded market coverage and historical analytics.
 
----
+## 👥 Contributors
 
-## 👨‍💻 Contributors
-
-* **Abhishek Yewale**
-* **Suraj Lakkas**
-* **Syed Gilman**
-* **Harshal Gore**
-
----
+- **Abhishek Yewale**
+- **Suraj Lakkas**
+- **Syed Gilman**
+- **Harshal Gore**
 
 ## 🎓 Academic Information
 
-**Project Title:** Live Market Rates for Farmers (Krishi Rates)
+- **Project Title:** Live Market Rates for Farmers — Krishi Rates
+- **Institution:** MGM University, Chhatrapati Sambhajinagar
+- **Department:** Information Technology
+- **Academic Year:** 2025–2026
+- **Project Guide:** Prof. Poonam Patil
 
-**Institution:** MGM University, Chhatrapati Sambhajinagar
+## 🔗 Useful Links
 
-**Department:** Information Technology
+- [AGMARKNET](https://agmarknet.gov.in/)
+- [eNAM — National Agriculture Market](https://www.enam.gov.in/)
+- [Supabase Documentation](https://supabase.com/docs)
+- [React Documentation](https://react.dev/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 
-**Academic Year:** 2025–2026
+## 👨‍💻 Author
 
-**Project Guide:** Prof. Poonam Patil
+**Abhishek Yewale**
+
+Information Technology Graduate | Software Development & Data Science Enthusiast
+
+GitHub: [@AbhiYewale96](https://github.com/AbhiYewale96)
 
 ---
 
-## ⭐ Support
+⭐ If you find this project useful, consider giving the repository a star.
 
-If you found this project useful, please consider giving it a ⭐ on GitHub.
-
-### 🌾 "Empowering Farmers Through Technology & Data-Driven Decisions"
+**🌾 Empowering Farmers Through Technology & Data-Driven Decisions.**
